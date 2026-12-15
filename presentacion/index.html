@@ -88,6 +88,49 @@ section .fadein{animation:fi .6s ease both;}
 .fpgroups .l{font-size:24px;font-weight:700;margin:0;}
 .fpgroups .s{font-size:24px;color:var(--soft);margin:6px 0 0;line-height:1.3;}
 
+.hb-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px;}
+.hb-k{border-top:4px solid var(--mag);padding-top:18px;}
+.hb-k .n{font-size:88px;font-weight:800;line-height:1;margin:0 0 10px;}
+.hb-k .l{font-size:24px;font-weight:700;margin:0;}
+.hb-k .s{font-size:22px;color:var(--soft);margin:6px 0 0;line-height:1.35;}
+.light .hb-k .s{color:var(--mute);}
+.tl{display:flex;flex-direction:column;gap:0;margin-top:36px;position:relative;}
+.tlr{display:grid;grid-template-columns:200px 36px 1fr;align-items:start;min-height:74px;}
+.tlr .d{font-size:22px;font-weight:800;color:var(--mag);padding-top:4px;}
+.dark .tlr .d{color:#FF5CC0;}
+.tlr .dot{width:18px;height:18px;border-radius:50%;background:var(--mag);margin-top:8px;box-shadow:0 0 0 6px rgba(224,23,157,.18);}
+.tlr .t{font-size:24px;line-height:1.35;margin:0;}
+.tlr .t b{font-weight:800;}
+.hb-cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:36px;}
+.hb-list{margin:0;padding:0;list-style:none;}
+.hb-list li{font-size:23px;line-height:1.35;padding:10px 0;border-bottom:1px solid var(--line);}
+.dark .hb-list li{border-color:#3A2B36;}
+.hb-list li b{font-weight:800;}
+.hb-tag{display:inline-block;font-size:18px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:999px;background:var(--rose);color:var(--magd);margin-right:10px;vertical-align:2px;}
+.dark .hb-tag{background:#3A2B36;color:#FF5CC0;}
+.hb-feat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px;}
+.hb-f{background:rgba(224,23,157,.07);border-radius:16px;padding:22px 24px;}
+.dark .hb-f{background:#241B22;}
+.hb-f .n{font-size:56px;font-weight:800;line-height:1;margin:0 0 8px;color:var(--magd);}
+.dark .hb-f .n{color:#FF5CC0;}
+.hb-f .l{font-size:22px;font-weight:700;margin:0;line-height:1.3;}
+.hb-f .s{font-size:20px;color:var(--mute);margin:6px 0 0;line-height:1.3;}
+.dark .hb-f .s{color:var(--soft);}
+.utools{display:flex;gap:16px;align-items:center;margin-top:20px;}
+.utools input{font:400 22px Manrope,Arial,sans-serif;padding:10px 18px;border-radius:999px;border:2px solid var(--line);width:520px;outline:none;background:#fff;}
+.utools input:focus{border-color:var(--mag);}
+.utools .c{font-size:20px;color:var(--mute);}
+.uwrap{margin-top:16px;height:700px;overflow:auto;border-radius:12px;border:1px solid var(--line);background:#fff;}
+.utab{width:100%;border-collapse:collapse;}
+.utab th{position:sticky;top:0;background:var(--ink);color:#fff;font-size:18px;font-weight:800;padding:12px 12px;border:none;cursor:pointer;white-space:nowrap;user-select:none;}
+.utab th:hover{background:var(--magd);}
+.utab th.on{background:var(--mag);}
+.utab td.num,.utab td.nw{white-space:nowrap;}
+.utab td{font-size:19px;padding:8px 12px;border-bottom:1px solid var(--line);}
+.utab tr:hover td{background:#FCEFF7;}
+.utab .bar{display:inline-block;height:10px;border-radius:5px;background:var(--mag);vertical-align:middle;margin-right:8px;}
+.utab td.z{color:#C9BCC5;}
+
 html,body{margin:0;height:100%;background:#0d0a0f;overflow:hidden;font-family:'Manrope',Arial,sans-serif;}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
 #stage{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none;}
@@ -104,6 +147,8 @@ section.on .a.pop{animation:none;}
 .hasplay{position:relative;}
 .playb{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(224,23,157,.92);display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.3);}
 .playb:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px;}
+section.on .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.4,.1,.2,1) .3s forwards;}
+@keyframes draw{to{stroke-dashoffset:0}}
 section.on .bar-grow{transform-origin:left center;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both;}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* controles */
@@ -136,6 +181,158 @@ section.on .bar-grow{transform-origin:left center;animation:grow 1.1s cubic-bezi
 <body>
 <div id="prog"></div>
 <div id="viewport"><div id="stage">
+<section id="hb-portada" class="dark" data-sec="Hubs Salud Femenina" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · SF1 y SF2</p>
+<h2>Dos hubs, tres versiones y más de 200 cambios atendidos</h2>
+<p class="lead">De mayo a diciembre de 2026: la fusión de SF1 con SF3, la versión 3.0 de cada hub y todo lo que nos pidió Marketing en el camino.</p>
+<div class="hb-kpis">
+<div class="hb-k"><p class="n">211</p><p class="l">Cambios registrados</p><p class="s">Requerimientos, ajustes y correcciones con fecha en las bitácoras de trabajo</p></div>
+<div class="hb-k"><p class="n">26</p><p class="l">Entregas publicadas</p><p class="s">17 de SF1 3.0, 7 de SF2 3.0 y 2 de Base Polar</p></div>
+<div class="hb-k"><p class="n">122</p><p class="l">Movimientos de rutas</p><p class="s">En la fusión SF1 + SF3 del ciclo 6, sin dar de alta a nadie</p></div>
+<div class="hb-k"><p class="n">101</p><p class="l">Representantes usando 3.0</p><p class="s">60 de SF2 y 41 de SF1 entraron al menos una vez</p></div>
+</div>
+<aside>Conteo de cambios: 66 requerimientos conciliados de SF2 3.0, 12 puntos del correo de Andrea (SF1 C6), 37 ajustes de SF2 3.0, 87 de SF1 3.0 y 9 de Base Polar. Cada renglón con fecha en las bitácoras (README) cuenta como un cambio.</aside>
+</section>
+<section id="hb-historia" class="light" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · La historia</p>
+<h2>De tres hubs a dos, y de la v2 a la 3.0</h2>
+<div class="tl"><div class="tlr"><p class="d">May · C4</p><span class="dot"></span><p class="t">Arrancan los <b>hubs SF1, SF2 y SF3</b> en hubcarnot.com con analítica de vistas desde el 27 de mayo.</p></div><div class="tlr"><p class="d">24–25 ago · C6</p><span class="dot"></span><p class="t"><b>Fusión SF1 + SF3</b>: las dos líneas se vuelven una sola, SF1. Andrea manda 12 puntos de ajuste del ciclo 6.</p></div><div class="tlr"><p class="d">10–17 sep</p><span class="dot"></span><p class="t">Junta con Marketing SF2 y <b>conciliación de 66 requerimientos</b> para el hub 3.0. Paula revisa el prototipo.</p></div><div class="tlr"><p class="d">21 sep</p><span class="dot"></span><p class="t"><b>Base Polar</b> en línea: el escritorio donde Marketing entrega lo que cambia cada ciclo.</p></div><div class="tlr"><p class="d">25 sep · C7</p><span class="dot"></span><p class="t"><b>SF2 3.0 en línea</b> con PIN, Pregúntame! con I.A., misiones, detectives, Mi distrito y solicitudes.</p></div><div class="tlr"><p class="d">21 oct</p><span class="dot"></span><p class="t"><b>SF1 3.0 en prueba</b>: se adapta el 3.0 de SF2 a SF1 con su propia base de conocimiento.</p></div><div class="tlr"><p class="d">10 nov · C8</p><span class="dot"></span><p class="t"><b>SF1 3.0 para toda la línea</b> en hubcarnot.com; los eventos pasan al flujo real.</p></div><div class="tlr"><p class="d">3 dic</p><span class="dot"></span><p class="t"><b>Rediseño 3D polar</b> de Base Polar y hubs, temporada navideña y estado automático de solicitudes.</p></div></div>
+<aside>Fuentes: bitácoras de Hub3.0 y HubSF1v3, documento de migración del 24 ago y check list del correo de Andrea.</aside>
+</section>
+<section id="hb-fusion" class="dark" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · Ciclo 6</p>
+<h2>SF1 y SF3 se vuelven una sola línea</h2>
+<p class="lead">Las claves de ruta no cambian: cambia quién ocupa cada una. Nadie se borró; las bajas se desactivaron para conservar su historial.</p>
+<div class="hb-feat">
+<div class="hb-f"><p class="n">60</p><p class="l">Rutas de SF3 pasan a SF1</p><p class="s">Misma clave, titular y zona. Solo cambia la línea que abren.</p></div>
+<div class="hb-f"><p class="n">21</p><p class="l">Cambios de titular</p><p class="s">Nombre y correo actualizados en la ruta.</p></div>
+<div class="hb-f"><p class="n">25</p><p class="l">Bajas</p><p class="s">22 de representante y 3 de otro tipo, validadas con Carnot.</p></div>
+<div class="hb-f"><p class="n">13</p><p class="l">Personas reubicadas</p><p class="s">La misma persona en otra ruta; la anterior se desactiva.</p></div>
+<div class="hb-f"><p class="n">3</p><p class="l">Ajustes de línea</p><p class="s">A acceso transversal o de SF1 a SF2.</p></div>
+<div class="hb-f"><p class="n">12</p><p class="l">Puntos del correo de Andrea</p><p class="s">Avisos, objetivos, materiales, MDO y prescripciones del ciclo 6.</p></div>
+</div>
+<aside>Documento «Migración de usuarios · Fusión SF1+SF3 · Ciclo 6» del 24 de agosto; 137 rutas en la estructura, ninguna alta nueva.</aside>
+</section>
+<section id="hb-sf2" class="light" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · SF2 3.0</p>
+<h2>66 requerimientos y 37 ajustes después</h2>
+<div class="hb-cols">
+<ul class="hb-list">
+<li><span class="hb-tag">Sep</span><b>Home y Breaking News</b> compacto, cinta de avisos de 24 h y sistema visual nuevo.</li>
+<li><span class="hb-tag">Sep</span><b>Pregúntame!</b>: buscador con I.A. sobre 40 documentos de 5 marcas, con cita a página.</li>
+<li><span class="hb-tag">Sep</span><b>Candado con PIN</b>, Mi distrito con chat y stickers, y «Qué hay de nuevo».</li>
+<li><span class="hb-tag">Oct</span>Noticia <b>28 Women's Health Awards</b> en ambos hubs.</li>
+<li><span class="hb-tag">Nov</span><b>Ciclo 8</b>: materiales, 3 promociones, podio del ciclo 7.</li>
+</ul>
+<ul class="hb-list">
+<li><span class="hb-tag">Nov</span><b>Vifenot D</b>: estrategia, noticia y video de lanzamiento.</li>
+<li><span class="hb-tag">Nov</span>Pedidos de Paula: promociones completas y cambio de gerente en Conectamos.</li>
+<li><span class="hb-tag">Nov</span><b>Candados de la I.A.</b>: fuera de indicación, farmacovigilancia y una línea por hub.</li>
+<li><span class="hb-tag">Nov</span>Solidenat: comunicado de originales de obsequio.</li>
+<li><span class="hb-tag">Dic</span><b>Base Polar 3D</b> con estado automático de solicitudes.</li>
+</ul>
+</div>
+<aside>Requerimientos R-01 a R-66 de la conciliación del 17 sep (junta del 10 sep, compilado de Marketing y revisión de Paula). Ajustes: 7 entregas de SF2 registradas en la bitácora de Hub3.0.</aside>
+</section>
+<section id="hb-sf1" class="dark" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · SF1 3.0</p>
+<h2>87 ajustes en 17 entregas, casi todos de Rubén</h2>
+<div class="hb-cols">
+<ul class="hb-list">
+<li><span class="hb-tag">Oct</span><b>Pregúntame SF1</b>: 37 documentos y fichas rápidas de 6 marcas.</li>
+<li><span class="hb-tag">Nov</span><b>Foto del día</b> tipo BeReal, con muro, reacciones y tablero.</li>
+<li><span class="hb-tag">Nov</span>Ícono propio, <b>pregunta del día</b>, avisos desde Base Polar, promociones con fecha de fin.</li>
+<li><span class="hb-tag">Nov</span>Ilusión de la semana, stickers SF1, contactos y directorio comercial.</li>
+<li><span class="hb-tag">Nov</span><b>Ranking Urominot</b> y existencias de Uromune por ruta.</li>
+</ul>
+<ul class="hb-list">
+<li><span class="hb-tag">Nov</span>Claves de acceso para SF1 en Base Polar; promo Urominot 5 + 1.</li>
+<li><span class="hb-tag">Dic</span><b>Navidad 3D</b>: inicio en bento, foto navideña, marcos y coronas con producto.</li>
+<li><span class="hb-tag">Dic</span>Precios con proveedores; solicitudes de eventos sin duplicados.</li>
+<li><span class="hb-tag">Dic</span>Existencias Uromune en Farmacias del Ahorro; fuera Detectives y el reto de 18 piezas.</li>
+<li><span class="hb-tag">Dic</span>Video «Guía de uso correcto de Uromune».</li>
+</ul>
+</div>
+<aside>Pedidos de Rubén López (Urología), Tania Acosta (Anticoncepción), Gabdy y Marketing SF1. Bitácoras HubSF1v3: README, actualización 7 dic y 8 dic.</aside>
+</section>
+<section id="hb-cambios" class="light" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · Cambios</p>
+<h2>Noviembre fue el mes con más pedidos</h2>
+<div class="chips"><p class="chip" style="background:#E0179D;color:#fff">SF2</p><p class="chip" style="background:#5A4D57;color:#fff">SF1</p><p class="chip" style="background:#F29BCF;color:#fff">Base Polar</p></div>
+<svg viewBox="0 0 1600 540" width="1600" height="540" style="display:block;margin-top:28px;font-family:Manrope,Arial,sans-serif"><rect class="bar" x="34.0" y="410.0" width="279.2" height="60.0" fill="#5A4D57" rx="6"/><text x="173.6" y="448.0" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">12</text><text x="173.6" y="396.0" text-anchor="middle" font-size="30" font-weight="800" fill="#17121A">12</text><text x="173.6" y="510" text-anchor="middle" font-size="24" font-weight="700" fill="#5A4D57">Ago</text><rect class="bar" x="347.2" y="60.0" width="279.2" height="410.0" fill="#E0179D" rx="6"/><text x="486.8" y="273.0" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">82</text><text x="486.8" y="46.0" text-anchor="middle" font-size="30" font-weight="800" fill="#17121A">82</text><text x="486.8" y="510" text-anchor="middle" font-size="24" font-weight="700" fill="#5A4D57">Sep</text><rect class="bar" x="660.4" y="450.0" width="279.2" height="20.0" fill="#E0179D" rx="6"/><rect class="bar" x="660.4" y="410.0" width="279.2" height="40.0" fill="#5A4D57" rx="6"/><text x="800.0" y="438.0" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">8</text><text x="800.0" y="396.0" text-anchor="middle" font-size="30" font-weight="800" fill="#17121A">12</text><text x="800.0" y="510" text-anchor="middle" font-size="24" font-weight="700" fill="#5A4D57">Oct</text><rect class="bar" x="973.6" y="385.0" width="279.2" height="85.0" fill="#E0179D" rx="6"/><text x="1113.2" y="435.5" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">17</text><rect class="bar" x="973.6" y="130.0" width="279.2" height="255.0" fill="#5A4D57" rx="6"/><text x="1113.2" y="265.5" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">51</text><text x="1113.2" y="116.0" text-anchor="middle" font-size="30" font-weight="800" fill="#17121A">68</text><text x="1113.2" y="510" text-anchor="middle" font-size="24" font-weight="700" fill="#5A4D57">Nov</text><rect class="bar" x="1286.8" y="330.0" width="279.2" height="140.0" fill="#5A4D57" rx="6"/><text x="1426.4" y="408.0" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">28</text><rect class="bar" x="1286.8" y="285.0" width="279.2" height="45.0" fill="#F29BCF" rx="6"/><text x="1426.4" y="315.5" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">9</text><text x="1426.4" y="271.0" text-anchor="middle" font-size="30" font-weight="800" fill="#17121A">37</text><text x="1426.4" y="510" text-anchor="middle" font-size="24" font-weight="700" fill="#5A4D57">Dic</text></svg>
+<aside>Septiembre suma los 66 requerimientos de SF2 3.0 más 16 ajustes de su salida. Agosto son los 12 puntos del correo de Andrea (sin contar los 122 movimientos de la fusión).</aside>
+</section>
+<section id="hb-uso" class="dark" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · Uso</p>
+<h2>Quién entra a los hubs 3.0</h2>
+<div class="hb-cols" style="gap:72px">
+<div><p class="hb-tag" style="font-size:22px">SF2 3.0 · desde el 25 sep</p>
+<div class="hb-kpis" style="grid-template-columns:1fr 1fr;margin-top:24px">
+<div class="hb-k"><p class="n">98 %</p><p class="l">De los representantes</p><p class="s">60 de 61 rutas activas entraron</p></div>
+<div class="hb-k"><p class="n">1,027</p><p class="l">Días de uso</p><p class="s">Un día por persona que entró</p></div>
+<div class="hb-k"><p class="n">48</p><p class="l">Recurrentes</p><p class="s">Representantes con 5 días o más</p></div>
+<div class="hb-k"><p class="n">78</p><p class="l">Usuarios en total</p><p class="s">14 gerentes y 4 de oficina</p></div>
+</div></div>
+<div><p class="hb-tag" style="font-size:22px">SF1 3.0 · desde el 21 oct</p>
+<div class="hb-kpis" style="grid-template-columns:1fr 1fr;margin-top:24px">
+<div class="hb-k"><p class="n">65 %</p><p class="l">De los representantes</p><p class="s">41 de 63 rutas activas entraron</p></div>
+<div class="hb-k"><p class="n">309</p><p class="l">Días de uso</p><p class="s">Para todos desde el 10 nov</p></div>
+<div class="hb-k"><p class="n">17</p><p class="l">Recurrentes</p><p class="s">Representantes con 5 días o más</p></div>
+<div class="hb-k"><p class="n">54</p><p class="l">Usuarios en total</p><p class="s">9 gerentes y 4 de oficina</p></div>
+</div></div>
+</div>
+<aside>Fuente: registros de visitas del hub 3.0 (sf1v3_visitas, sf2v3_visitas) al 15 dic 2026, sin contar al equipo de Polar. Rutas activas = representantes con acceso activo en la base de usuarios.</aside>
+</section>
+<section id="hb-semanas" class="light" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · Uso</p>
+<h2>Semana a semana: SF2 arranca fuerte, SF1 crece en noviembre</h2>
+<div class="chips"><p class="chip" style="background:#E0179D;color:#fff">SF2 3.0</p><p class="chip" style="background:#5A4D57;color:#fff">SF1 3.0</p></div>
+<svg viewBox="0 0 1600 460" width="1600" height="460" style="display:block;margin-top:24px;font-family:Manrope,Arial,sans-serif"><line x1="70" x2="1570" y1="390.0" y2="390.0" stroke="#E3D6DE" stroke-width="1"/><text x="58" y="397.0" text-anchor="end" font-size="20" fill="#5A4D57">0</text><line x1="70" x2="1570" y1="297.5" y2="297.5" stroke="#E3D6DE" stroke-width="1"/><text x="58" y="304.5" text-anchor="end" font-size="20" fill="#5A4D57">50</text><line x1="70" x2="1570" y1="205.0" y2="205.0" stroke="#E3D6DE" stroke-width="1"/><text x="58" y="212.0" text-anchor="end" font-size="20" fill="#5A4D57">100</text><line x1="70" x2="1570" y1="112.5" y2="112.5" stroke="#E3D6DE" stroke-width="1"/><text x="58" y="119.5" text-anchor="end" font-size="20" fill="#5A4D57">150</text><line x1="70" x2="1570" y1="20.0" y2="20.0" stroke="#E3D6DE" stroke-width="1"/><text x="58" y="27.0" text-anchor="end" font-size="20" fill="#5A4D57">200</text><text x="70.0" y="448" text-anchor="middle" font-size="19" fill="#5A4D57">21 sep</text><text x="320.0" y="448" text-anchor="middle" font-size="19" fill="#5A4D57">5 oct</text><text x="570.0" y="448" text-anchor="middle" font-size="19" fill="#5A4D57">19 oct</text><text x="820.0" y="448" text-anchor="middle" font-size="19" fill="#5A4D57">2 nov</text><text x="1070.0" y="448" text-anchor="middle" font-size="19" fill="#5A4D57">16 nov</text><text x="1320.0" y="448" text-anchor="middle" font-size="19" fill="#5A4D57">30 nov</text><text x="1570.0" y="448" text-anchor="middle" font-size="19" fill="#5A4D57">14 dic</text><polyline class="ln" points="70.0,369.6 195.0,64.4 320.0,58.8 445.0,227.2 570.0,197.6 695.0,290.1 820.0,295.6 945.0,225.3 1070.0,230.9 1195.0,249.4 1320.0,293.8 1445.0,297.5 1570.0,369.6" fill="none" stroke="#E0179D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/><circle cx="70.0" cy="369.6" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-09-21: 11</title></circle><circle cx="195.0" cy="64.4" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-09-28: 176</title></circle><circle cx="320.0" cy="58.8" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-10-05: 179</title></circle><circle cx="445.0" cy="227.2" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-10-12: 88</title></circle><circle cx="570.0" cy="197.6" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-10-19: 104</title></circle><circle cx="695.0" cy="290.1" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-10-26: 54</title></circle><circle cx="820.0" cy="295.6" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-11-02: 51</title></circle><circle cx="945.0" cy="225.3" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-11-09: 89</title></circle><circle cx="1070.0" cy="230.9" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-11-16: 86</title></circle><circle cx="1195.0" cy="249.4" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-11-23: 76</title></circle><circle cx="1320.0" cy="293.8" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-11-30: 52</title></circle><circle cx="1445.0" cy="297.5" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-12-07: 50</title></circle><circle cx="1570.0" cy="369.6" r="7" fill="#E0179D"><title>SF2 3.0 · semana del 2026-12-14: 11</title></circle><polyline class="ln" points="570.0,386.3 695.0,382.6 820.0,373.4 945.0,271.6 1070.0,332.6 1195.0,225.3 1320.0,273.4 1445.0,310.4 1570.0,382.6" fill="none" stroke="#5A4D57" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/><circle cx="570.0" cy="386.3" r="7" fill="#5A4D57"><title>SF1 3.0 · semana del 2026-10-19: 2</title></circle><circle cx="695.0" cy="382.6" r="7" fill="#5A4D57"><title>SF1 3.0 · semana del 2026-10-26: 4</title></circle><circle cx="820.0" cy="373.4" r="7" fill="#5A4D57"><title>SF1 3.0 · semana del 2026-11-02: 9</title></circle><circle cx="945.0" cy="271.6" r="7" fill="#5A4D57"><title>SF1 3.0 · semana del 2026-11-09: 64</title></circle><circle cx="1070.0" cy="332.6" r="7" fill="#5A4D57"><title>SF1 3.0 · semana del 2026-11-16: 31</title></circle><circle cx="1195.0" cy="225.3" r="7" fill="#5A4D57"><title>SF1 3.0 · semana del 2026-11-23: 89</title></circle><circle cx="1320.0" cy="273.4" r="7" fill="#5A4D57"><title>SF1 3.0 · semana del 2026-11-30: 63</title></circle><circle cx="1445.0" cy="310.4" r="7" fill="#5A4D57"><title>SF1 3.0 · semana del 2026-12-07: 43</title></circle><circle cx="1570.0" cy="382.6" r="7" fill="#5A4D57"><title>SF1 3.0 · semana del 2026-12-14: 4</title></circle></svg>
+<aside>Días de uso por semana (una persona cuenta una vez por día). La semana del 15 dic va incompleta. SF1 3.0 estuvo en prueba hasta el 10 nov.</aside>
+</section>
+<section id="hb-funciones" class="dark" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · Uso</p>
+<h2>Lo que más hacen dentro del hub</h2>
+<div class="hb-cols">
+<div><p class="hb-tag" style="font-size:22px">SF2 3.0</p><div class="hb-feat" style="grid-template-columns:1fr 1fr">
+<div class="hb-f"><p class="n">233</p><p class="l">Misiones jugadas</p><p class="s">41 personas</p></div>
+<div class="hb-f"><p class="n">160</p><p class="l">Entregas de material registradas</p><p class="s">24 representantes</p></div>
+<div class="hb-f"><p class="n">113</p><p class="l">Preguntas a Pregúntame!</p><p class="s">36 personas</p></div>
+<div class="hb-f"><p class="n">74</p><p class="l">Solicitudes de evento</p><p class="s">17 hallazgos de detectives</p></div>
+</div></div>
+<div><p class="hb-tag" style="font-size:22px">SF1 3.0</p><div class="hb-feat" style="grid-template-columns:1fr 1fr">
+<div class="hb-f"><p class="n">43</p><p class="l">Fotos del día</p><p class="s">10 personas · 54 reacciones y 34 comentarios</p></div>
+<div class="hb-f"><p class="n">40</p><p class="l">Misiones jugadas</p><p class="s">12 personas</p></div>
+<div class="hb-f"><p class="n">12</p><p class="l">Respuestas a la pregunta del día</p><p class="s">Desde el 6 nov</p></div>
+<div class="hb-f"><p class="n">5</p><p class="l">Solicitudes de evento</p><p class="s">9 preguntas a Pregúntame · 6 hallazgos</p></div>
+</div></div>
+</div>
+<aside>Pregúntame! (SF1 y SF2): 146 preguntas, 32 sin respuesta en los documentos, que se vuelven ticket para Marketing.</aside>
+</section>
+<section id="hb-secciones" class="light" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · Uso</p>
+<h2>Secciones más abiertas en diciembre</h2>
+<div class="hb-cols" style="gap:80px">
+<div><p class="hb-tag" style="font-size:22px">SF2 3.0</p><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Inicio</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:100%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">58</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Estrategia</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:100%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">58</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Yo</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:52%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">30</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Punto de venta</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:36%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">21</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Mi distrito</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:29%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">17</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Postales</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:29%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">17</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Materiales</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:29%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">17</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Parrilla</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:26%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">15</p></div></div>
+<div><p class="hb-tag" style="font-size:22px">SF1 3.0</p><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Inicio</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:100%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">43</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Yo</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:67%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">29</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Foto del día</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:63%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">27</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Postales</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:49%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">21</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Foto navideña</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:47%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">20</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Estrategia</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:44%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">19</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Punto de venta</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:44%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">19</p></div><div style="display:grid;grid-template-columns:230px 1fr 60px;align-items:center;gap:14px;margin:9px 0"><p style="font-size:22px;font-weight:700;margin:0">Misión</p><div style="height:22px;background:#EADDE5;border-radius:11px"><div class="bar" style="height:22px;width:19%;background:var(--mag);border-radius:11px"></div></div><p style="font-size:22px;font-weight:800;margin:0;text-align:right">8</p></div></div>
+</div>
+<aside>El registro por sección empezó el 3 dic con el rediseño 3D; antes solo se registraba la entrada al hub.</aside>
+</section>
+<section id="hb-v2" class="light" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · Hub anterior</p>
+<h2>El hub anterior, ciclo por ciclo</h2>
+<p class="lead">Vistas de contenido y, después del punto, personas distintas. SF3 deja de existir en el ciclo 6 por la fusión.</p>
+<table style="margin-top:32px"><tr><th>Línea</th><th class="num">Ciclo 4</th><th class="num">Ciclo 5</th><th class="num">Ciclo 6</th><th class="num">Ciclo 7</th></tr><tr><td class="b">SF1</td><td class="num" style="color:var(--soft)">—</td><td class="num">451 <span style="color:var(--mute);font-size:20px">· 21</span></td><td class="num">1,003 <span style="color:var(--mute);font-size:20px">· 50</span></td><td class="num">1,148 <span style="color:var(--mute);font-size:20px">· 50</span></td></tr><tr><td class="b">SF3</td><td class="num" style="color:var(--soft)">—</td><td class="num">529 <span style="color:var(--mute);font-size:20px">· 43</span></td><td class="num" style="color:var(--soft)">—</td><td class="num" style="color:var(--soft)">—</td></tr><tr><td class="b">SF2</td><td class="num">156 <span style="color:var(--mute);font-size:20px">· 12</span></td><td class="num">533 <span style="color:var(--mute);font-size:20px">· 32</span></td><td class="num">762 <span style="color:var(--mute);font-size:20px">· 47</span></td><td class="num" style="color:var(--soft)">—</td></tr><tr><td class="b">Transversales</td><td class="num">24 <span style="color:var(--mute);font-size:20px">· 1</span></td><td class="num">448 <span style="color:var(--mute);font-size:20px">· 13</span></td><td class="num">527 <span style="color:var(--mute);font-size:20px">· 14</span></td><td class="num">229 <span style="color:var(--mute);font-size:20px">· 13</span></td></tr></table>
+<aside>Fuente: analytics_views del hub anterior (27 may a 18 nov 2026). Lo más visto: avisos, mensajes, producto, materiales y apego. SF2 pasó al 3.0 en el ciclo 7 y SF1 en el ciclo 8.</aside>
+</section>
+<section id="hb-detalle" class="dark" data-transition="fade">
+<p class="eyebrow">Hubs Salud Femenina · Uso por persona</p>
+<h2>El detalle de cada persona va en un reporte aparte</h2>
+<p class="lead">80 personas en SF2 3.0 y 55 en SF1 3.0, con días de uso, última entrada, misiones, puntos, Pregúntame, fotos del día, entregas y solicitudes. Se puede buscar y ordenar.</p>
+<p class="nonav" style="margin-top:48px"><a href="https://claude.ai/artifact/BzHdMevVsqPArAkLPTLj6s" target="_blank" rel="noopener" style="display:inline-block;background:var(--mag);color:#fff;font-size:28px;font-weight:800;padding:20px 40px;border-radius:999px;text-decoration:none">Abrir el reporte por persona ↗</a></p>
+<p class="note" style="margin-top:28px">Es privado: solo lo abre quien tenga acceso en Claude. No va en esta página porque es pública.</p>
+<aside>Reporte privado en Claude con nombres completos.</aside>
+</section>
 <section data-sec="Las cifras del periodo" id="cover" class="dark" data-transition="fade">
 <p class="eyebrow">Carnot Laboratorios · Polar</p>
 <h1>C-Tech: todo lo que salió<br>de las parrillas</h1>
@@ -473,6 +670,7 @@ document.getElementById('bnotes').onclick=()=>document.getElementById('notes').c
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();}
 document.getElementById('bfs').onclick=fs;
 addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea')){if(e.key==='Escape')e.target.blur();return;}
   if(lb.classList.contains('open')){if(e.key==='Escape')closeLB();return;}
   if(idx.classList.contains('open')&&e.key==='Escape'){toggleIdx(false);return;}
   if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}
@@ -481,12 +679,24 @@ addEventListener('keydown',e=>{
   else if(e.key==='i'||e.key==='I')toggleIdx();else if(e.key==='f'||e.key==='F')fs();
   else if(e.key==='n'||e.key==='N')document.getElementById('notes').classList.toggle('open');
 });
-document.getElementById('viewport').addEventListener('click',e=>{if(e.target.closest('img.zoomable'))return;(e.clientX>innerWidth/3?next:prev)();});
+document.getElementById('viewport').addEventListener('click',e=>{if(e.target.closest('img.zoomable,.nonav'))return;(e.clientX>innerWidth/3?next:prev)();});
 let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null;});
+addEventListener('touchend',e=>{if(tx===null||e.target.closest('.nonav')){tx=null;return;}const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)(d<0?next:prev)();tx=null;});
 let ht;const ui=document.getElementById('ui');function wake(){ui.classList.remove('hide');clearTimeout(ht);ht=setTimeout(()=>ui.classList.add('hide'),2600);}
 addEventListener('mousemove',wake);wake();
 setTimeout(()=>document.getElementById('hint').style.opacity=0,4500);
+
+// tablas por persona: buscar y ordenar
+document.querySelectorAll('.utab').forEach(tb=>{
+  const sec=tb.closest('section'),inp=sec.querySelector('.usearch'),cnt=sec.querySelector('.utools .c'),body=tb.tBodies[0];
+  const rows=[...body.rows];const upd=()=>{const q=(inp.value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');let n=0;
+    rows.forEach(r=>{const ok=!q||r.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q);r.style.display=ok?'':'none';n+=ok;});cnt.textContent=n+' de '+rows.length+' personas';};
+  inp.addEventListener('input',upd);upd();
+  let sk=-1,dir=1;tb.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=+th.dataset.k,num=th.dataset.t==='n';dir=(sk===k)?-dir:(num?-1:1);sk=k;
+    tb.querySelectorAll('th').forEach(x=>x.classList.toggle('on',x===th));
+    rows.sort((a,b)=>{let x=a.cells[k].dataset.v,y=b.cells[k].dataset.v;if(num){x=+x;y=+y;return (x-y)*dir;}return x.localeCompare(y,'es')*dir;});
+    rows.forEach(r=>body.appendChild(r));});
+});
 go((parseInt(location.hash.slice(1))||1)-1);
 </script>
 </body>
